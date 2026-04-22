@@ -1,4 +1,87 @@
 <!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GitHub Teljes Útmutató</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      color: #e2e8f0;
+      line-height: 1.6;
+    }
+
+    header {
+      padding: 30px;
+      text-align: center;
+      background: #020617;
+      box-shadow: 0 4px 25px rgba(0,0,0,0.6);
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2.8em;
+      color: #38bdf8;
+    }
+
+    nav {
+      margin-top: 15px;
+    }
+
+    nav a {
+      margin: 0 15px;
+      color: #94a3b8;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: #38bdf8;
+    }
+
+    section {
+      max-width: 1000px;
+      margin: 40px auto;
+      padding: 25px;
+      background: rgba(15, 23, 42, 0.85);
+      border-radius: 20px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+    }
+
+    h2 {
+      color: #38bdf8;
+      border-bottom: 2px solid #38bdf8;
+      padding-bottom: 5px;
+    }
+
+    code {
+      display: block;
+      background: #020617;
+      padding: 12px;
+      border-radius: 10px;
+      margin: 10px 0;
+      color: #22c55e;
+    }
+
+    .card {
+      background: rgba(2,6,23,0.7);
+      padding: 15px;
+      border-radius: 15px;
+      margin-top: 15px;
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
       color: #64748b;
     }
   </style>
@@ -6,70 +89,109 @@
 <body>
 
 <header>
-  <h1>GitHub Útmutató</h1>
+  <h1>GitHub Részletes Útmutató</h1>
   <nav>
-    <a href="#mi">Mi az a GitHub?</a>
+    <a href="#mi">Mi az?</a>
+    <a href="#git">Git alapok</a>
     <a href="#parancsok">Parancsok</a>
-    <a href="#branch">Branch-ek</a>
-    <a href="#extra">Funkciók</a>
+    <a href="#branch">Branch</a>
+    <a href="#github">GitHub funkciók</a>
   </nav>
 </header>
 
 <section id="mi">
-  <h2>Mi az a GitHub?</h2>
-  <p>A GitHub egy online platform, ahol kódot tudsz tárolni, verziókövetni és másokkal együtt dolgozni projekteken.</p>
+  <h2>Mi az a Git és GitHub?</h2>
+  <div class="card">
+    <p><strong>Git</strong> egy verziókezelő rendszer. Ez azt jelenti, hogy minden változtatást eltárol a projektedben.</p>
+    <p><strong>GitHub</strong> egy online szolgáltatás, ahol a Git repository-kat tárolod és megosztod.</p>
+    <p>Segít csapatban dolgozni, visszaállítani régi verziókat és biztonságosan tárolni a kódot.</p>
+  </div>
+</section>
+
+<section id="git">
+  <h2>Hogyan működik a Git?</h2>
+  <div class="card">
+    <p>A Git 3 fő állapotot használ:</p>
+    <ul>
+      <li><strong>Working directory:</strong> ahol dolgozol</li>
+      <li><strong>Staging area:</strong> ide kerülnek a mentésre váró fájlok</li>
+      <li><strong>Repository:</strong> a végleges mentett állapot</li>
+    </ul>
+  </div>
 </section>
 
 <section id="parancsok">
-  <h2>Alap Git parancsok</h2>
+  <h2>Részletes Git parancsok</h2>
 
-  <p><strong>Repo inicializálás:</strong></p>
-  <code>git init</code>
-  <p>Létrehoz egy új repository-t a projektedhez.</p>
+  <div class="card">
+    <h3>git init</h3>
+    <code>git init</code>
+    <p>Új projekt indítása. Létrehoz egy .git mappát, ami kezeli a verziókat.</p>
+  </div>
 
-  <p><strong>Fájl hozzáadása:</strong></p>
-  <code>git add .</code>
-  <p>Minden fájlt hozzáad a mentéshez.</p>
+  <div class="card">
+    <h3>git add</h3>
+    <code>git add .</code>
+    <p>Az összes módosított fájlt hozzáadja a staging area-hoz.</p>
+  </div>
 
-  <p><strong>Commit:</strong></p>
-  <code>git commit -m "Első mentés"</code>
-  <p>Elmenti a változtatásokat egy üzenettel.</p>
+  <div class="card">
+    <h3>git commit</h3>
+    <code>git commit -m "üzenet"</code>
+    <p>Mentés készítése. Az üzenet leírja, mit változtattál.</p>
+  </div>
 
-  <p><strong>Push:</strong></p>
-  <code>git push origin main</code>
-  <p>Feltölti a kódot GitHubra.</p>
+  <div class="card">
+    <h3>git push</h3>
+    <code>git push origin main</code>
+    <p>Feltölti a kódot a GitHub-ra.</p>
+  </div>
 
-  <p><strong>Pull:</strong></p>
-  <code>git pull</code>
-  <p>Letölti a legfrissebb változtatásokat.</p>
+  <div class="card">
+    <h3>git pull</h3>
+    <code>git pull</code>
+    <p>Letölti a legfrissebb verziót a távoli repository-ból.</p>
+  </div>
 </section>
 
 <section id="branch">
-  <h2>Branch-ek (ágak)</h2>
+  <h2>Branch-ek részletesen</h2>
+  <div class="card">
+    <p><strong>main:</strong> A fő ág. Ide kerül a kész, stabil kód.</p>
+    <p><strong>feature branch:</strong> új funkciók fejlesztése külön ágon.</p>
+    <p><strong>bugfix branch:</strong> hibák javítása.</p>
 
-  <p><strong>main:</strong> Ez a fő ág, itt van a stabil verzió.</p>
+    <code>git checkout -b uj-ag</code>
+    <p>Új ág létrehozása és átváltás.</p>
 
-  <p><strong>Új branch létrehozása:</strong></p>
-  <code>git checkout -b uj-ag</code>
-
-  <p><strong>Branch váltás:</strong></p>
-  <code>git checkout main</code>
-
-  <p><strong>Merge:</strong></p>
-  <code>git merge uj-ag</code>
-  <p>Összevonja az ágakat.</p>
+    <code>git merge uj-ag</code>
+    <p>Az ág egyesítése a main-nel.</p>
+  </div>
 </section>
 
-<section id="extra">
-  <h2>További GitHub funkciók</h2>
+<section id="github">
+  <h2>GitHub funkciók részletesen</h2>
 
-  <p><strong>Pull Request:</strong> Mások ellenőrizhetik a kódodat mielőtt bekerül.</p>
+  <div class="card">
+    <h3>Pull Request</h3>
+    <p>Lehetővé teszi, hogy mások átnézzék a kódodat mielőtt bekerül a fő ágba.</p>
+  </div>
 
-  <p><strong>Issues:</strong> Hibák és feladatok kezelése.</p>
+  <div class="card">
+    <h3>Issues</h3>
+    <p>Feladatok, hibák és ötletek kezelése.</p>
+  </div>
 
-  <p><strong>Fork:</strong> Más projekt másolása saját használatra.</p>
+  <div class="card">
+    <h3>Fork</h3>
+    <p>Más projekt másolása saját fiókba.</p>
+  </div>
 
-  <p><strong>Actions:</strong> Automatikus folyamatok futtatása (CI/CD).</p>
+  <div class="card">
+    <h3>GitHub Actions</h3>
+    <p>Automatikus build, teszt és deploy folyamatok.</p>
+  </div>
+
 </section>
 
 <footer>
